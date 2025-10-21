@@ -244,6 +244,16 @@
       background: #a0aec0;
     }
   </style>
+  <!-- Set the signaling server URL here (replace with your Render service URL).
+       Use wss:// when serving the client over HTTPS. Example:
+       window.SIGNALING_SERVER_URL = 'wss://webrtc-video-call.onrender.com'
+  -->
+  <script>
+    // Using the Render-deployed signaling server provided by you.
+    // The client will add '/ws' automatically, so leave off the path.
+    // If you later change hosting, update this value accordingly.
+    window.SIGNALING_SERVER_URL = 'wss://cnwebrtc.onrender.com';
+  </script>
   <script src="client.js" defer></script>
   <script src="adapter.js" defer></script>
   <script>
