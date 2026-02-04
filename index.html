@@ -14,20 +14,31 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);// */
+      background: radial-gradient(circle at top, rgba(102, 126, 234, 0.25), transparent 55%),
+        radial-gradient(circle at bottom, rgba(118, 75, 162, 0.2), transparent 60%),
+        #f5f7ff;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      color: #1a202c;
     }
 
     .main-container {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
-      padding: 40px;
-      max-width: 1200px;
+      padding: 36px;
+      max-width: 1100px;
       width: 100%;
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 32px;
     }
 
     h1 {
@@ -35,7 +46,6 @@
       font-size: 2.5rem;
       font-weight: 700;
       margin-bottom: 12px;
-      text-align: center;
     }
 
     h1::after {
@@ -48,18 +58,61 @@
       border-radius: 2px;
     }
 
-    p {
+    .hero p {
       color: #718096;
-      text-align: center;
       font-size: 1.1rem;
-      margin-bottom: 32px;
+      margin-bottom: 20px;
+    }
+
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: #eef2ff;
+      color: #4338ca;
+      border: 1px solid rgba(67, 56, 202, 0.2);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid #edf2f7;
+    }
+
+    .panel h2 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: #1a202c;
+    }
+
+    .panel p {
+      text-align: left;
+      margin-bottom: 20px;
+      font-size: 0.98rem;
+      color: #718096;
     }
 
     #login-controls {
       display: flex;
       gap: 12px;
-      max-width: 500px;
-      margin: 0 auto 32px;
+      margin-bottom: 20px;
     }
 
     #name {
@@ -102,8 +155,7 @@
 
     #userlistbox {
       list-style: none;
-      max-width: 600px;
-      margin: 0 auto 32px;
+      margin: 0;
       background: white;
       border-radius: 16px;
       padding: 20px;
@@ -147,6 +199,41 @@
       max-width: 100%;
       margin: 0 auto;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ecfdf3;
+      color: #15803d;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid rgba(22, 163, 74, 0.2);
+    }
+
+    .status-pill span {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      display: inline-block;
+    }
+
+    .hint-text {
+      font-size: 0.9rem;
+      color: #718096;
     }
 
     #received_video {
@@ -201,6 +288,10 @@
     @media (max-width: 768px) {
       .main-container {
         padding: 24px;
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr;
       }
 
       h1 {
@@ -276,23 +367,45 @@
 </head>
 <body>
   <div class="main-container">
-    <h1>Peer to Peer Video Call</h1>
-    <p>Enter your username and select someone to call.</p>
+    <section class="hero">
+      <h1>Peer to Peer Video Call</h1>
+      <p>Enter your username, see who is online, and start a call in seconds.</p>
+      <div class="hero-badges">
+        <span class="badge">Secure WebRTC</span>
+        <span class="badge">Low Latency</span>
+        <span class="badge">Browser Ready</span>
+      </div>
+    </section>
 
-    <div id="login-controls">
-      <input id="name" type="text" maxlength="12" required
-             autocomplete="username" inputmode="verbatim" placeholder="Username">
-      <button onclick="connect()">Log In</button>
-    </div>
+    <div class="content-grid">
+      <section class="panel">
+        <h2>Get connected</h2>
+        <p>Use a short, recognizable name and pick someone from the list to ring.</p>
+        <div id="login-controls">
+          <input id="name" type="text" maxlength="12" required
+                 autocomplete="username" inputmode="verbatim" placeholder="Username">
+          <button onclick="connect()">Log In</button>
+        </div>
+        <div class="status-bar">
+          <div class="status-pill"><span></span>Ready to connect</div>
+          <div class="hint-text">Select a user to place a call.</div>
+        </div>
+        <ul id="userlistbox"></ul>
+      </section>
 
-    <ul id="userlistbox"></ul>
-
-    <div class="camera-box">
-      <video id="received_video" autoplay playsinline></video>
-      <video id="local_video" autoplay muted playsinline></video>
-      <button id="hangup-button" onclick="hangUpCall();" disabled>
-        Hang Up
-      </button>
+      <section class="panel">
+        <div class="status-bar">
+          <h2>Live call</h2>
+          <div class="hint-text">Keep the browser tab open.</div>
+        </div>
+        <div class="camera-box">
+          <video id="received_video" autoplay playsinline></video>
+          <video id="local_video" autoplay muted playsinline></video>
+          <button id="hangup-button" onclick="hangUpCall();" disabled>
+            Hang Up
+          </button>
+        </div>
+      </section>
     </div>
   </div>
 </body>
